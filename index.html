@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Структура сайта Air Balloon — Демонстрация блоков</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fffffc;
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            padding-bottom: 80px;
+        }
+
+        .side-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 220px;
+            height: 100vh;
+            background-color: #f9f9f6;
+            border-right: 1px solid #e0e0e0;
+            padding: 30px 20px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .side-nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .side-nav li {
+            margin-bottom: 12px;
+        }
+
+        .side-nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+            font-weight: 500;
+            display: block;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .side-nav a:hover {
+            background-color: #eaeaea;
+        }
+
+        .main-content {
+            margin-left: 220px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h2.page-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin: 50px 0 30px;
+            color: #1a1a1a;
+            background-color: red;
+        }
+
+        .img-limited {
+            display: block;
+            height: auto;
+            margin: 0 auto 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            background: #f0f0f0;
+        }
+
+        h1.main-title {
+            font-size: 42px;
+            font-weight: 700;
+            text-align: center;
+            margin: 60px 0 20px;
+            color: #1a1a1a;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 50px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e0e0e0;
+            margin: 30px 0;
+        }
+
+        .map-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto 30px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 700px;
+            border: 0;
+        }
+
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .grid-services, .grid-news {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto 30px;
+        }
+
+        .grid-services img, .grid-news img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            background: #f0f0f0;
+        }
+
+        @media (max-width: 768px) {
+            .side-nav {
+                width: 180px;
+                padding: 20px 15px;
+            }
+            .main-content {
+                margin-left: 180px;
+            }
+            .container {
+                padding: 0 15px;
+            }
+            h1.main-title {
+                font-size: 28px;
+            }
+            h2.page-title {
+                font-size: 24px;
+                margin: 35px 0 20px;
+            }
+            .grid-services, .grid-news {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .side-nav {
+                position: relative;
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid #e0e0e0;
+                padding: 15px 20px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .side-nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .side-nav li {
+                margin-bottom: 0;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="side-nav">
+        <ul>
+            <li><a href="#section-main">Главная</a></li>
+            <li><a href="#section-about">О компании</a></li>
+            <li><a href="#section-services">Услуги (общая)</a></li>
+            <li><a href="#section-service-detail">Детальная услуги</a></li>
+            <li><a href="#section-tours">Экскурсии (общая)</a></li>
+            <li><a href="#section-tour-detail">Детальная экскурсия</a></li>
+            <li><a href="#section-news">Новости (общая)</a></li>
+            <li><a href="#section-news-detail">Детальная новость</a></li>
+            <li><a href="#section-contacts">Контакты</a></li>
+            <li><a href="#section-policy">Политика конфиденциальности</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-content">
+
+        <h1 class="main-title">Структура будущего сайта</h1>
+        <p class="subtitle">Демонстрация блоков всех типов страниц.</p>
+
+        <!-- Главная -->
+        <div id="section-main"></div>
+        <h2 class="page-title">Главная страница</h2>
+
+        <div class="container">
+            <img src="1212121212.png" alt="Главный блок" class="img-limited" style="max-width: 1400px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="12.png" alt="Услуги и текст" class="img-limited" style="max-width: 1400px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="12321.png" alt="Преимущества" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="121212.png" alt="Новости" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="123.jpg" alt="Наша команда" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="15.png" alt="Галерея" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="77.png" alt="Яндекс.Отзывы" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+        <div class="container">
+            <div class="map-container">
+                <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A620a5a05fb73c307ee548f038a3377f214b19d3b882f505d847fbb26d5e56423&amp;source=constructor"></iframe>
+            </div>
+        </div>
+        <div class="container">
+            <img src="66.png" alt="Часто задаваемые вопросы" class="img-limited" style="max-width: 933px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="55.png" alt="Футер" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+
+        <hr>
+
+        <!-- О компании -->
+        <div id="section-about"></div>
+        <h2 class="page-title">О компании</h2>
+        <div class="container" style="max-width: 900px; margin: 0 auto 30px; font-size: 16px; line-height: 1.7;">
+            <p>Клуб воздухоплавания «Балет» работает с 2009 года. Мы организуем полёты на тепловых аэростатах над городами Кавказских Минеральных Вод и за их пределами. Наши пилоты — призёры всероссийских и международных соревнований, а аэростаты оснащены самым современным оборудованием.</p>
+            <p>За годы работы мы провели более 3000 полётов, а также участвовали в десятках фестивалей по всей стране. Главная цель — подарить вам ощущение свободы и восторга от полёта.</p>
+        </div>
+        <div class="container">
+            <img src="123.jpg" alt="Наша команда" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="12213.jpg" alt="Сертификаты и лицензии" class="img-limited" style="max-width: 1030px; width: 100%;">
+        </div>
+        <!-- Добавлены отзывы и футер -->
+        <div class="container">
+            <img src="77.png" alt="Яндекс.Отзывы" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="55.png" alt="Футер" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+
+        <hr>
+
+        <!-- Услуги (общая) -->
+        <div id="section-services"></div>
+        <h2 class="page-title">Услуги (общая страница)</h2>
+        <div class="grid-services">
+            <img src="box-1.png" alt="Услуга">
+            <img src="box-3.png" alt="Услуга">
+            <img src="box-1.png" alt="Услуга">
+            <img src="box-3.png" alt="Услуга">
+            <img src="box-1.png" alt="Услуга">
+            <img src="box-3.png" alt="Услуга">
+            <img src="box-1.png" alt="Услуга">
+        </div>
+
+        <hr>
+
+        <!-- Детальная услуга -->
+        <div id="section-service-detail"></div>
+        <h2 class="page-title">Детальная страница услуги (пример)</h2>
+        <div class="container">
+            <img src="jnbj.png" alt="Описание услуги" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+
+        <!-- Текст между описанием и галереей -->
+        <div style="max-width: 1200px; margin: 0 auto 30px; font-size: 16px; line-height: 1.7;">
+            <h3 style="font-size: 22px; margin-bottom: 10px;">Индивидуальные полёты</h3>
+            <p>Насладитесь свободным полётом над живописными просторами Кавказских Минеральных Вод. Вы проведёте в небе от 40 до 90 минут в компании опытного пилота. Маршрут строится с учётом погодных условий и ваших пожеланий.</p>
+            <p>В полёте разрешено находиться от 1 до 4 человек. При желании мы можем организовать видеосъёмку, чтобы вы сохранили самые яркие моменты. После посадки вас ждёт традиционное посвящение в воздухоплаватели.</p>
+        </div>
+
+        <div class="container">
+            <img src="15.png" alt="Галерея" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="air26_service_detail_phone.jpg" alt="Кнопка звонка" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="66.png" alt="Вопросы и ответы" class="img-limited" style="max-width: 933px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="55.png" alt="Футер" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+
+        <hr>
+
+        <!-- Экскурсии (общая) -->
+        <div id="section-tours"></div>
+        <h2 class="page-title">Туристические поездки (псевдолендинг)</h2>
+        <div class="container">
+            <img src="99.png" alt="Наш автомобиль" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="98.png" alt="Экскурсия" class="img-limited" style="max-width: 900px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="98.png" alt="Экскурсия" class="img-limited" style="max-width: 900px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="98.png" alt="Экскурсия" class="img-limited" style="max-width: 900px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="77.png" alt="Яндекс.Отзывы" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="66.png" alt="Частые вопросы" class="img-limited" style="max-width: 933px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="55.png" alt="Футер" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+
+        <hr>
+
+        <!-- Детальная экскурсия -->
+        <div id="section-tour-detail"></div>
+        <h2 class="page-title">Детальная страница экскурсии</h2>
+        <div class="container">
+            <img src="jnbj.png" alt="Краткое описание и фото" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+
+        <!-- Текст с картой (теперь идёт до галереи) -->
+        <div style="max-width: 1200px; margin: 0 auto 30px; font-size: 16px; line-height: 1.6; clear: both;">
+            <a href="67.png" data-fancybox="route" style="float: right; width: 300px; margin-left: 20px; margin-bottom: 10px;">
+                <img src="67.png" alt="Маршрут" style="width: 100%; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            </a>
+            <h3 style="font-size: 22px; margin-bottom: 10px;">Описание экскурсии</h3>
+            <p>Приглашаем вас в незабываемое путешествие над живописными предгорьями Кавказа. Вы увидите величественный Эльбрус, панораму городов‑курортов и бескрайние поля.</p>
+            <p>Маршрут начинается от Театральной площади в Ессентуках, проходит над озером Тамбукан и завершается в районе горы Бештау. Время в пути – около 4 часов, из которых 1 час вы проведёте в корзине аэростата.</p>
+            <p>Во время полёта пилот расскажет об истории воздухоплавания и особенностях местности. После приземления вас ждёт традиционное посвящение в воздухоплаватели с бокалом шампанского и памятным сертификатом.</p>
+            <p>Для бронирования звоните по телефону, указанному в контактах.</p>
+            <div class="clearfix"></div>
+        </div>
+
+        <div class="container">
+            <img src="15.png" alt="Галерея" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+
+        <div class="container">
+            <img src="66.png" alt="Частые вопросы" class="img-limited" style="max-width: 933px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="55.png" alt="Футер" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+
+        <hr>
+
+        <!-- Новости (общая) -->
+        <div id="section-news"></div>
+        <h2 class="page-title">Новости (общая)</h2>
+        <div class="grid-news">
+            <img src="item-1.png" alt="Новость">
+            <img src="item-1.png" alt="Новость">
+            <img src="item-1.png" alt="Новость">
+            <img src="item-1.png" alt="Новость">
+            <img src="item-1.png" alt="Новость">
+            <img src="item-1.png" alt="Новость">
+            <img src="item-1.png" alt="Новость">
+            <img src="item-1.png" alt="Новость">
+        </div>
+
+        <hr>
+
+        <!-- Детальная новость -->
+        <div id="section-news-detail"></div>
+        <h2 class="page-title">Детальная страница новости</h2>
+        <div class="container">
+            <img src="jnbj.png" alt="Заглавное фото новости" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+        <div style="max-width: 1200px; margin: 0 auto 30px; font-size: 16px; line-height: 1.7;">
+            <h3 style="font-size: 24px; margin-bottom: 15px;">Новый маршрут: полёты над Долиной Нарзанов</h3>
+            <p>С 1 июля мы запускаем уникальный маршрут, который позволит увидеть знаменитую Долину Нарзанов с высоты птичьего полёта. Старт – из Кисловодска, продолжительность полёта около 60 минут.</p>
+            <p>Маршрут проходит над кисловодским парком, вдоль реки Подкумок и над живописными лугами. Во время полёта вы сможете насладиться видами на Главный Кавказский хребет и сделать потрясающие фотографии.</p>
+            <p>Пилоты клуба «Балет» прошли специальную подготовку для полётов в этом районе, а новый аэростат оборудован современной системой навигации. Присоединяйтесь к нашему следующему вылету!</p>
+            <p><strong>Запись по телефону: +7 (934) 052-97-85</strong></p>
+        </div>
+        <div class="container">
+            <img src="15.png" alt="Галерея новости" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+        <div class="container">
+            <img src="55.png" alt="Футер" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+
+        <hr>
+
+        <!-- Контакты -->
+        <div id="section-contacts"></div>
+        <h2 class="page-title">Контакты</h2>
+        <div class="container">
+            <img src="123.jpg" alt="Наша команда" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+        <div style="max-width: 1200px; margin: 0 auto 30px; font-size: 16px; line-height: 1.6;">
+            <p>Мы всегда рады ответить на ваши вопросы и помочь с выбором полёта.</p>
+            <p><strong>Адрес:</strong> Ессентуки, Театральная площадь</p>
+            <p><strong>Телефон:</strong> <a href="tel:+79340529785">+7 (934) 052-97-85</a></p>
+            <p>Звонки принимаются ежедневно с 9:00 до 20:00. Вы также можете связаться с нами через WhatsApp или Telegram по тому же номеру.</p>
+        </div>
+        <div class="container">
+            <img src="12213.jpg" alt="Сертификаты и лицензии" class="img-limited" style="max-width: 1030px; width: 100%;">
+        </div>
+        <div class="container">
+            <div class="map-container">
+                <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A620a5a05fb73c307ee548f038a3377f214b19d3b882f505d847fbb26d5e56423&amp;source=constructor"></iframe>
+            </div>
+        </div>
+        <div class="container">
+            <img src="55.png" alt="Футер" class="img-limited" style="max-width: 1200px; width: 100%;">
+        </div>
+
+        <hr>
+
+        <!-- Политика конфиденциальности -->
+        <div id="section-policy"></div>
+        <h2 class="page-title">Политика конфиденциальности (152‑ФЗ)</h2>
+        <div class="container" style="max-width: 900px; margin: 0 auto 30px; font-size: 16px; line-height: 1.7;">
+            <p>Настоящая Политика конфиденциальности персональных данных действует в отношении всей информации, которую ООО «Балет» может получить о пользователе во время использования им сайта.</p>
+            <p>Мы серьезно относимся к защите ваших персональных данных. Ознакомьтесь с основными положениями:</p>
+            <ul style="margin-left: 20px;">
+                <li>Сбор данных: мы можем собирать имя, номер телефона и адрес электронной почты, которые вы указываете при звонке или заполнении форм.</li>
+                <li>Цели обработки: обработка запросов, бронирование полётов, информирование об услугах.</li>
+                <li>Передача третьим лицам: данные не передаются без вашего согласия, за исключением случаев, предусмотренных законом.</li>
+                <li>Хранение: данные хранятся в течение срока, необходимого для достижения целей обработки.</li>
+                <li>Вы имеете право отозвать согласие на обработку, отправив запрос на нашу электронную почту.</li>
+            </ul>
+            <p>Полный текст Политики доступен по запросу. Продолжая использовать сайт, вы подтверждаете согласие с условиями.</p>
+        </div>
+
+    
+    </div>
+
+</body>
+</html>
